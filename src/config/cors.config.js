@@ -29,7 +29,7 @@ const corsConfig = {
       if (isLocalOrigin) return cb(null, true);
 
       if (
-        url.protocol === 'https:' &&
+        ['https:', 'capacitor:'].includes(url.protocol) &&
         (url.hostname === 'trackdeal.in' || url.hostname.endsWith('.trackdeal.in'))
       ) return cb(null, true);
     } catch (_) {

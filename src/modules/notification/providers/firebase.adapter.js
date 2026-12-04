@@ -272,6 +272,15 @@ class FirebaseAdapter {
                 link: sanitizedData.actionUrl || '/',
               },
             },
+            apns: {
+              payload: {
+                aps: {
+                  sound: 'default',
+                  'mutable-content': 1,
+                },
+              },
+              ...(validImageUrl ? { fcm_options: { image: validImageUrl } } : {}),
+            },
             data: sanitizedData,
           },
         };
